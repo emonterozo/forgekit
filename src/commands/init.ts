@@ -5,6 +5,7 @@ import figlet from 'figlet';
 import pc from 'picocolors';
 
 import { setupNestJS } from '../projects/javascript/nestjs/index.js';
+import { setupNextJS } from '../projects/javascript/nextjs/index.js';
 import type { PackageJson } from '../types/index.js';
 import { getAllDependencies } from '../utils/index.js';
 
@@ -32,6 +33,17 @@ async function isNestJSProject(): Promise<boolean> {
   }
 }
 
+async function isNextJSProject(): Promise<boolean> {
+  try {
+    const packageJsonContent = await readFile('package.json', 'utf-8');
+    const packageJson = JSON.parse(packageJsonContent) as PackageJson;
+
+    return 'next' in getAllDependencies(packageJson);
+  } catch {
+    return false;
+  }
+}
+
 export const initCommand = new Command('init')
   .description('Initialize development tools for the current project.')
   .configureHelp({
@@ -52,6 +64,15 @@ export const initCommand = new Command('init')
         log.step('Setting up development tools...');
 
         await setupNestJS();
+
+        outro(pc.green('ForgeKit initialization completed!'));
+        return;
+      } else if (await isNextJSProject()) {
+        log.success('NextJS project detected.');
+
+        log.step('Setting up development tools...');
+
+        await setupNextJS();
 
         outro(pc.green('ForgeKit initialization completed!'));
         return;
