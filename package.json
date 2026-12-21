@@ -1,0 +1,62 @@
+{
+  "name": "forgekit",
+  "version": "1.0.0",
+  "description": "A modular CLI for bootstrapping development projects.",
+  "type": "module",
+  "bin": {
+    "forgekit": "./dist/index.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "prepare": "husky",
+    "format": "prettier . --write",
+    "lint": "eslint .",
+    "quality": "npm run lint && npm run format"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "commander": "^15.1.0",
+    "execa": "^10.2.1",
+    "figlet": "^1.13.0",
+    "fs-extra": "^11.4.1",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/figlet": "^1.7.0",
+    "@types/node": "^26.6.12",
+    "@typescript/typescript6": "^6.0.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.15.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "tsdown": "^0.23.11",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+export type LintStagedConfig = Record<string, string | string[]>;
+
+export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
+
+export type CommitlintConfig = {
+  extends?: string[];
+  rules?: Record<string, unknown>;
+  plugins?: string[];
+  helpUrl?: string;
+};
+
+export type PackageJson = {
+  name?: string;
+  version?: string;
+  scripts?: Record<string, string>;
+  'lint-staged'?: LintStagedConfig;
+  commitlint?: CommitlintConfig;
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+};

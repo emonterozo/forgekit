@@ -1,0 +1,15 @@
+export const devDependencies = [
+  'eslint',
+  '@eslint/js',
+  'typescript-eslint',
+  'eslint-config-prettier',
+  'eslint-plugin-prettier',
+  'eslint-plugin-simple-import-sort',
+  'prettier',
+  'knip',
+  'husky',
+  'lint-staged',
+  '@commitlint/cli',
+  '@commitlint/config-conventional',
+  'globals',
+];
