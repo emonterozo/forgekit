@@ -4,11 +4,6 @@ import { log } from '@clack/prompts';
 import type { PackageJson, PackageManager } from '../../../../types/index.js';
 import { parsePackageJson } from '../../../../utils/index.js';
 
-const lintStagedConfig = {
-  '*.{js,jsx,ts,tsx}': ['eslint --fix', 'prettier --write'],
-  '*.{mjs,cjs,json,md,yml,yaml,css,scss,html}': ['prettier --write'],
-};
-
 const commitlintConfig = {
   extends: ['@commitlint/config-conventional'],
 };
@@ -20,7 +15,10 @@ const runCommands: Record<PackageManager, string> = {
   bun: 'bun run',
 };
 
-export async function setupCommitlint(packageManager: PackageManager): Promise<void> {
+export async function setupCommitlint(
+  packageManager: PackageManager,
+  isOxlintConfigured: boolean,
+): Promise<void> {
   log.step('Configuring Commitlint...');
 
   const filePath = 'package.json';
@@ -29,6 +27,12 @@ export async function setupCommitlint(packageManager: PackageManager): Promise<v
   const packageJson: PackageJson = parsePackageJson(content);
 
   const run = runCommands[packageManager];
+  const lintFixCommand = isOxlintConfigured ? 'oxlint --fix' : 'eslint --fix';
+
+  const lintStagedConfig = {
+    '*.{js,jsx,ts,tsx}': [lintFixCommand, 'prettier --write'],
+    '*.{mjs,cjs,json,md,yml,yaml,css,scss,html}': ['prettier --write'],
+  };
 
   packageJson.scripts = {
     ...packageJson.scripts,

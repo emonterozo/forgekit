@@ -6,10 +6,10 @@ import { setupHusky } from './setup/husky.js';
 import { setupCommitlint } from './setup/commitlint.js';
 
 export async function setupNestJS() {
-  const packageManager = await installDevDependencies();
-  await setupESLint();
+  const { packageManager, isOxlintConfigured } = await installDevDependencies();
+  await setupESLint(isOxlintConfigured);
   await setupPrettier();
   await setupKnip();
   await setupHusky(packageManager);
-  await setupCommitlint(packageManager);
+  await setupCommitlint(packageManager, isOxlintConfigured);
 }

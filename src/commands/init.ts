@@ -1,12 +1,12 @@
+import { readFile } from 'node:fs/promises';
 import { Command } from 'commander';
 import { intro, outro, log } from '@clack/prompts';
 import figlet from 'figlet';
 import pc from 'picocolors';
 
-import { access, readFile } from 'node:fs/promises';
-
 import { setupNestJS } from '../projects/javascript/nestjs/index.js';
 import type { PackageJson } from '../types/index.js';
+import { getAllDependencies } from '../utils/index.js';
 
 function showBanner(): void {
   console.log(
@@ -23,17 +23,10 @@ function showBanner(): void {
 
 async function isNestJSProject(): Promise<boolean> {
   try {
-    await access('nest-cli.json');
-
     const packageJsonContent = await readFile('package.json', 'utf-8');
     const packageJson = JSON.parse(packageJsonContent) as PackageJson;
 
-    const dependencies = {
-      ...packageJson.dependencies,
-      ...packageJson.devDependencies,
-    };
-
-    return '@nestjs/core' in dependencies;
+    return '@nestjs/core' in getAllDependencies(packageJson);
   } catch {
     return false;
   }

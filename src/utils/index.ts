@@ -9,3 +9,10 @@ export function parsePackageJson(content: string): PackageJson {
 
   return parsed;
 }
+
+export function getAllDependencies(packageJson: PackageJson): Record<string, string> {
+  return {
+    ...packageJson.dependencies,
+    ...packageJson.devDependencies,
+  };
+}
