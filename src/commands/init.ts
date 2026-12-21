@@ -8,6 +8,7 @@ import { setupNestJS } from '../projects/javascript/nestjs/index.js';
 import { setupNextJS } from '../projects/javascript/nextjs/index.js';
 import type { PackageJson } from '../types/index.js';
 import { getAllDependencies } from '../utils/index.js';
+import { setupExpo } from '../projects/javascript/expo/index.js';
 
 function showBanner(): void {
   console.log(
@@ -39,6 +40,17 @@ async function isNextJSProject(): Promise<boolean> {
     const packageJson = JSON.parse(packageJsonContent) as PackageJson;
 
     return 'next' in getAllDependencies(packageJson);
+  } catch {
+    return false;
+  }
+}
+
+async function isExpoProject(): Promise<boolean> {
+  try {
+    const packageJsonContent = await readFile('package.json', 'utf-8');
+    const packageJson = JSON.parse(packageJsonContent) as PackageJson;
+
+    return 'expo' in getAllDependencies(packageJson);
   } catch {
     return false;
   }
@@ -76,9 +88,20 @@ export const initCommand = new Command('init')
 
         outro(pc.green('ForgeKit initialization completed!'));
         return;
+      } else if (await isExpoProject()) {
+        log.success('Expo project detected.');
+
+        log.step('Setting up development tools...');
+
+        await setupExpo();
+
+        outro(pc.green('ForgeKit initialization completed!'));
+        return;
       }
 
-      log.error('Unsupported project. ForgeKit currently supports NestJS projects only.');
+      log.error(
+        'Unsupported project. ForgeKit currently supports NestJS, NextJS and Expo projects only.',
+      );
 
       process.exitCode = 1;
     } catch (error) {
