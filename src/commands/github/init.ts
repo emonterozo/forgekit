@@ -19,9 +19,6 @@ export const githubInitCommand = configureCommandHelp(new Command('init'))
 
       const packageManager = await selectPackageManager();
       await generateWorkflows(packageManager);
-      // TODO: Generate GitHub Actions workflows.
-      // TODO: Generate pull request templates.
-      // TODO: Generate CODEOWNERS.
 
       outro(pc.green('GitHub initialization completed!'));
     } catch (error) {

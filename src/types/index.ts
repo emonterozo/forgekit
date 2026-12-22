@@ -24,3 +24,8 @@ export type PackageJson = {
 
 export type JsonValue =
   string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
+export type Files = {
+  source: string;
+  destination: string;
+};
