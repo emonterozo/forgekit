@@ -1,9 +1,9 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
-import { devDependencies, expoDevDependencies } from '../dependencies.js';
-import { installDevDependencies as installSharedDevDependencies } from '../../shared/install-dependencies.js';
 import type { PackageManager } from '../../../../types/index.js';
+import { installDevDependencies as installSharedDevDependencies } from '../../shared/install-dependencies.js';
+import { devDependencies, expoDevDependencies } from '../dependencies.js';
 
 const execFileAsync = promisify(execFile);
 

@@ -1,8 +1,11 @@
+import { intro, log, outro } from '@clack/prompts';
 import { Command } from 'commander';
-import { intro, outro, log } from '@clack/prompts';
 import pc from 'picocolors';
-import { showCommandBanner } from '../../utils/showCommandBanner.js';
+
+import { generateWorkflows } from '../../providers/github/generateWorkflows.js';
 import { configureCommandHelp } from '../../utils/configureCommandHelp.js';
+import { selectPackageManager } from '../../utils/index.js';
+import { showCommandBanner } from '../../utils/showCommandBanner.js';
 
 export const githubInitCommand = configureCommandHelp(new Command('init'))
   .description('Initialize GitHub configuration for the current project.')
@@ -14,12 +17,11 @@ export const githubInitCommand = configureCommandHelp(new Command('init'))
     try {
       log.step('Setting up GitHub configuration...');
 
-      // TODO: Detect Git repository.
+      const packageManager = await selectPackageManager();
+      await generateWorkflows(packageManager);
       // TODO: Generate GitHub Actions workflows.
       // TODO: Generate pull request templates.
-      // TODO: Generate issue templates.
       // TODO: Generate CODEOWNERS.
-      // TODO: Generate Dependabot configuration.
 
       outro(pc.green('GitHub initialization completed!'));
     } catch (error) {

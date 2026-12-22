@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises';
 
-import { devDependencies, eslintDependencies } from '../dependencies.js';
 import type { PackageJson, PackageManager } from '../../../../types/index.js';
 import { getAllDependencies } from '../../../../utils/index.js';
 import { installDevDependencies as installSharedDevDependencies } from '../../shared/install-dependencies.js';
+import { devDependencies, eslintDependencies } from '../dependencies.js';
 
 interface InstallResult {
   packageManager: PackageManager;

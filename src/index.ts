@@ -4,8 +4,8 @@ import { Command } from 'commander';
 import pc from 'picocolors';
 
 import packageJson from '../package.json' with { type: 'json' };
-import { initCommand } from './commands/init.js';
 import { githubCommand } from './commands/github/index.js';
+import { initCommand } from './commands/init.js';
 import { configureCommandHelp } from './utils/configureCommandHelp.js';
 
 const program = configureCommandHelp(new Command());

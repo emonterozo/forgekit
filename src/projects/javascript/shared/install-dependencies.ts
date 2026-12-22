@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+
 import { log } from '@clack/prompts';
 
 import type { PackageManager } from '../../../types/index.js';

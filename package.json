@@ -7,16 +7,19 @@
     "forgekit": "./dist/index.mjs"
   },
   "files": [
-    "dist"
+    "dist",
+    "templates"
   ],
   "scripts": {
     "dev": "tsx src/test-setup.ts",
-    "build": "tsdown",
+    "build": "tsdown && copyfiles -u 1 \"src/providers/github/templates/**/*\" dist/",
     "typecheck": "tsc --noEmit",
     "prepare": "husky",
     "format": "prettier . --write",
+    "format:check": "prettier . --check",
     "lint": "eslint .",
-    "quality": "npm run lint && npm run format"
+    "lint:fix": "eslint --fix",
+    "quality": "npm run lint && npm run format:check"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
@@ -35,9 +38,11 @@
     "@types/node": "^26.6.12",
     "@types/semver": "^7.8.0",
     "@typescript/typescript6": "^6.0.2",
+    "copyfiles": "^2.4.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",

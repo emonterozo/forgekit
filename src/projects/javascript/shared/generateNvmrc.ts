@@ -1,9 +1,10 @@
 import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import { join } from 'node:path';
 import { access, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+
 import { log } from '@clack/prompts';
-import { validRange, clean } from 'semver';
+import { clean, validRange } from 'semver';
 
 import type { PackageJson } from '../../../types/index.js';
 

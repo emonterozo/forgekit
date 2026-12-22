@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises';
+
 import { log } from '@clack/prompts';
 
 import type { JsonValue } from '../../../types/index.js';

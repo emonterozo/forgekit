@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+
 import { log } from '@clack/prompts';
 
 import type { PackageJson, PackageManager } from '../../../types/index.js';

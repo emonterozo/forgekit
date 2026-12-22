@@ -1,15 +1,16 @@
 import { readFile } from 'node:fs/promises';
+
+import { intro, log, outro } from '@clack/prompts';
 import { Command } from 'commander';
-import { intro, outro, log } from '@clack/prompts';
 import pc from 'picocolors';
 
+import { setupExpo } from '../projects/javascript/expo/index.js';
 import { setupNestJS } from '../projects/javascript/nestjs/index.js';
 import { setupNextJS } from '../projects/javascript/nextjs/index.js';
 import type { PackageJson } from '../types/index.js';
-import { getAllDependencies } from '../utils/index.js';
-import { setupExpo } from '../projects/javascript/expo/index.js';
-import { showCommandBanner } from '../utils/showCommandBanner.js';
 import { configureCommandHelp } from '../utils/configureCommandHelp.js';
+import { getAllDependencies } from '../utils/index.js';
+import { showCommandBanner } from '../utils/showCommandBanner.js';
 
 async function isNestJSProject(): Promise<boolean> {
   try {
@@ -46,12 +47,6 @@ async function isExpoProject(): Promise<boolean> {
 
 export const initCommand = configureCommandHelp(new Command('init'))
   .description('Initialize development tools for the current project.')
-  .configureHelp({
-    styleCommandText: (text) => pc.cyan(pc.bold(text)),
-    styleCommandDescription: (text) => pc.gray(text),
-    styleOptionText: (text) => pc.yellow(text),
-    styleOptionDescription: (text) => pc.gray(text),
-  })
   .action(async () => {
     showCommandBanner();
 
