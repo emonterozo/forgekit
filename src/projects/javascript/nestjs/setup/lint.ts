@@ -1,5 +1,4 @@
-import { writeFile } from 'node:fs/promises';
-import { log } from '@clack/prompts';
+import { setupLint } from '../../shared/setupLint.js';
 
 const eslintConfig = `
 // @ts-check
@@ -153,18 +152,6 @@ const oxlintConfig = {
   },
 };
 
-export async function setupESLint(isOxlintConfigured: boolean) {
-  if (isOxlintConfigured) {
-    log.step('Configuring Oxlint...');
-
-    await writeFile('.oxlintrc.json', `${JSON.stringify(oxlintConfig, null, 2)}\n`);
-
-    log.success('Oxlint configured successfully.');
-    return;
-  }
-  log.step('Configuring ESLint...');
-
-  await writeFile('eslint.config.mjs', eslintConfig.trimStart());
-
-  log.success('ESLint configured successfully.');
+export async function setupNestJsLint(isOxlintConfigured?: boolean) {
+  await setupLint(eslintConfig, isOxlintConfigured ? oxlintConfig : undefined);
 }

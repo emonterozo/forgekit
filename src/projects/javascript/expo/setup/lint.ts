@@ -1,5 +1,4 @@
-import { writeFile } from 'node:fs/promises';
-import { log } from '@clack/prompts';
+import { setupLint } from '../../shared/setupLint.js';
 
 const eslintConfig = `
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -94,10 +93,6 @@ const eslintConfig = defineConfig([
 export default eslintConfig;
 `;
 
-export async function setupESLint() {
-  log.step('Configuring ESLint...');
-
-  await writeFile('eslint.config.js', eslintConfig.trimStart());
-
-  log.success('ESLint configured successfully.');
+export async function setupExpoLint() {
+  await setupLint(eslintConfig);
 }

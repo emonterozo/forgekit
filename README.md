@@ -1,30 +1,165 @@
 # ForgeKit
 
-ForgeKit is a modular bootstrap tool for consistently setting up development tools across projects and frameworks. It eliminates repetitive configuration work and helps teams standardize linting, formatting, unused-code checks, Git hooks, and commit validation.
+**A modular development environment bootstrapper for JavaScript and TypeScript projects.**
 
-The project is designed to support many development ecosystems, including Expo/React Native, Next.js, Flutter, and other frameworks. NestJS is the first implementation, with support for additional frameworks planned in future versions.
+ForgeKit automates the setup of essential development tools across supported frameworks, helping developers establish consistent code quality standards without repeating the same configuration work in every project.
+
+Instead of manually configuring linting, formatting, unused-code detection, Git hooks, and commit message validation, ForgeKit provides a streamlined initialization workflow that detects your project and prepares the necessary tooling.
+
+Currently supports **Expo, Next.js, and NestJS**, with multiple package managers.
+
+---
 
 ## Features
 
-- Detects NestJS projects automatically
-- Installs development dependencies with npm, pnpm, Yarn, or Bun
-- Configures strict ESLint rules for TypeScript
-- Adds a shared Prettier configuration
-- Adds Knip configuration for unused files, exports, and dependencies
-- Configures Husky hooks for pre-commit, commit messages, and pre-push checks
-- Configures lint-staged and Conventional Commit validation
+- **Automatic Framework Detection** — Identifies supported Expo, Next.js, and NestJS projects.
+- **Multi-Package Manager Support** — Works with npm, pnpm, Yarn, and Bun.
+- **Linting and Code Quality** — Sets up ESLint and Oxlint for static analysis.
+- **Code Formatting** — Integrates Prettier to maintain consistent code style.
+- **Unused Code Detection** — Configures Knip to identify unused files, dependencies, and exports.
+- **Git Hooks Automation** — Configures Husky and lint-staged to run checks during Git workflows.
+- **Commit Message Validation** — Integrates Commitlint to enforce Conventional Commits.
+- **Modular Architecture** — Organizes framework-specific configurations alongside reusable shared modules.
+
+## Supported Frameworks
+
+| Framework | Baseline Version |
+| --------- | ---------------: |
+| Expo      |           58.1.4 |
+| Next.js   |           16.5.3 |
+| NestJS    |           12.7.4 |
+
+> **Note:** These are the framework versions used as the current compatibility baseline. Other versions may work, but have not necessarily been verified.
 
 ## Requirements
 
+Before using ForgeKit, ensure your environment has:
+
 - Node.js 20 or newer
 - npm, pnpm, Yarn, or Bun
-- A NestJS project containing both:
-  - `nest-cli.json`
-  - `@nestjs/core` in `dependencies` or `devDependencies`
+- An existing supported project
+- Git initialized in your project (required for Git hook integration)
+
+---
 
 ## Installation
 
-Clone the project and install its dependencies:
+### 1. Clone the repository
+
+```bash
+git clone <repository-url>
+cd forgekit
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Build the CLI
+
+```bash
+npm run build
+```
+
+### 4. Link the CLI globally
+
+For local development and testing, make the CLI available globally:
+
+```bash
+npm link
+```
+
+### 5. Verify the installation
+
+```bash
+forgekit --help
+```
+
+---
+
+## Usage
+
+Navigate to the root directory of an existing supported project and run:
+
+```bash
+forgekit init
+```
+
+ForgeKit will guide you through the initialization process:
+
+1. Detects the project's framework.
+2. Prompts you to select a supported package manager.
+3. Installs the required development dependencies.
+4. Generates the appropriate configuration files.
+5. Sets up the development tooling and Git hooks.
+
+Once initialization is complete, your project will have the configured development tools ready to use.
+
+### Running from Source
+
+If you're contributing to ForgeKit or testing changes locally, you can execute the CLI directly from the source:
+
+```bash
+npm run dev -- init
+```
+
+---
+
+## Development Tooling
+
+ForgeKit currently provides the following tooling for supported JavaScript and TypeScript projects:
+
+| Tool                                                                                           | Purpose                                           |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| [ESLint](https://eslint.org/)                                                                  | JavaScript and TypeScript linting                 |
+| [Oxlint](https://oxc.rs/docs/guide/usage/linter.html)                                          | Fast JavaScript and TypeScript linting            |
+| [Prettier](https://prettier.io/)                                                               | Code formatting                                   |
+| [Knip](https://knip.dev/)                                                                      | Unused files, dependencies, and exports detection |
+| [Husky](https://typicode.github.io/husky/)                                                     | Git hooks management                              |
+| [lint-staged](https://github.com/lint-staged/lint-staged)                                      | Run checks against staged files                   |
+| [Commitlint](https://commitlint.js.org/)                                                       | Commit message validation                         |
+| [eslint-plugin-simple-import-sort](https://github.com/lydell/eslint-plugin-simple-import-sort) | Consistent import sorting                         |
+
+### Git Hooks
+
+ForgeKit configures Git hooks to automate quality checks throughout the development workflow.
+
+| Hook         | Responsibility                                                                |
+| ------------ | ----------------------------------------------------------------------------- |
+| `pre-commit` | Runs formatting and linting checks on staged JavaScript and TypeScript files. |
+| `commit-msg` | Validates commit messages against the Conventional Commits specification.     |
+| `pre-push`   | Runs the project's quality checks before pushing changes.                     |
+
+### Conventional Commits
+
+Commit messages follow the Conventional Commits specification.
+
+Example:
+
+```bash
+feat(auth): add user login
+```
+
+Common commit types include:
+
+| Type       | Description                                  |
+| ---------- | -------------------------------------------- |
+| `feat`     | Introduces a new feature                     |
+| `fix`      | Fixes a bug                                  |
+| `docs`     | Documentation changes                        |
+| `refactor` | Code restructuring without changing behavior |
+| `test`     | Adds or updates tests                        |
+| `chore`    | Maintenance and tooling changes              |
+
+---
+
+## Development
+
+### Getting Started
+
+Clone the repository and install its dependencies:
 
 ```bash
 git clone <repository-url>
@@ -32,127 +167,100 @@ cd forgekit
 npm install
 ```
 
-Build the CLI:
+Run the CLI in development mode:
 
 ```bash
-npm run build
-```
-
-You can make the local build available as `forgekit`:
-
-```bash
-npm link
-```
-
-Confirm the installation:
-
-```bash
-forgekit --help
-```
-
-## Usage
-
-Run the initialization command from the root of an existing NestJS project:
-
-```bash
-cd path/to/my-nestjs-project
-forgekit init
-```
-
-ForgeKit will detect the NestJS project, ask you to choose a package manager, install the development dependencies, and create the tool configurations.
-
-To run the CLI directly from the ForgeKit source tree during development:
-
-```bash
-npm run dev -- init
-```
-
-## What ForgeKit Configures
-
-For a NestJS project, initialization can add or update the following:
-
-| Area         | Configuration                                               |
-| ------------ | ----------------------------------------------------------- |
-| ESLint       | `eslint.config.mjs`                                         |
-| Prettier     | `.prettierrc`                                               |
-| Knip         | `knip.json`                                                 |
-| Husky        | `.husky/pre-commit`, `.husky/commit-msg`, `.husky/pre-push` |
-| package.json | `quality`, `lint-staged`, and `commitlint` settings         |
-
-The generated setup adds these development dependencies:
-
-- ESLint and TypeScript ESLint
-- Prettier and Prettier integrations
-- Knip
-- Husky and lint-staged
-- Commitlint and the conventional commit configuration
-- Simple import sorting
-- Node and Jest globals
-
-## Git Hooks
-
-After initialization, Git hooks run the following checks:
-
-- **pre-commit:** formats and lints staged JavaScript and TypeScript files
-- **commit-msg:** validates commit messages against the Conventional Commits format
-- **pre-push:** runs the project quality command
-
-Example commit message:
-
-```text
-feat(auth): add user login
-```
-
-## Development
-
-Install dependencies and run the project from source:
-
-```bash
-npm install
 npm run dev -- --help
 ```
 
-Available scripts:
+### Available Scripts
 
-| Command                    | Description                       |
-| -------------------------- | --------------------------------- |
-| `npm run dev -- <command>` | Run the CLI from source           |
-| `npm run build`            | Build the CLI into `dist/`        |
-| `npm run typecheck`        | Run the TypeScript type checker   |
-| `npm run lint`             | Check source files with ESLint    |
-| `npm run format`           | Format the project with Prettier  |
-| `npm run quality`          | Run linting and formatting checks |
+| Command                    | Description                                       |
+| -------------------------- | ------------------------------------------------- |
+| `npm run dev -- <command>` | Executes the CLI directly from source.            |
+| `npm run build`            | Compiles the CLI into the `dist/` directory.      |
+| `npm run typecheck`        | Runs the TypeScript type checker.                 |
+| `npm run lint`             | Checks source files using ESLint.                 |
+| `npm run format`           | Formats the project using Prettier.               |
+| `npm run quality`          | Runs the project's linting and formatting checks. |
+
+---
 
 ## Project Structure
 
+ForgeKit follows a modular architecture that separates CLI commands, framework-specific workflows, shared configurations, and utilities.
+
 ```text
 src/
-├── index.ts                         # CLI entry point
+├── index.ts
 ├── commands/
-│   └── init.ts                      # Project initialization command
+│   └── init.ts
 ├── projects/
 │   └── javascript/
-│       └── nestjs/
-│           ├── index.ts             # NestJS setup workflow
-│           ├── dependencies.ts      # Development dependencies
-│           └── setup/               # Individual setup modules
+│       ├── expo/
+│       ├── nextjs/
+│       ├── nestjs/
+│       └── shared/
 ├── types/
-│   └── index.ts                     # Shared TypeScript types
+│   └── index.ts
 └── utils/
-    └── index.ts                     # Utility functions
+    └── index.ts
 ```
 
-## Supported Frameworks
+| Directory                     | Responsibility                                   |
+| ----------------------------- | ------------------------------------------------ |
+| `commands/`                   | CLI command definitions and execution workflows. |
+| `projects/javascript/`        | Framework-specific initialization workflows.     |
+| `projects/javascript/shared/` | Reusable configurations and setup logic.         |
+| `types/`                      | Shared TypeScript type definitions.              |
+| `utils/`                      | Common helper functions and utilities.           |
 
-ForgeKit currently supports:
+---
 
-- **NestJS**
+## Extensibility
 
-Planned support includes, but is not limited to:
+ForgeKit is designed around modular framework-specific workflows.
 
-- Expo / React Native
-- Next.js
-- Flutter
-- Other frameworks and development environments
+Each supported framework has its own setup implementation, while common functionality is maintained in shared modules.
 
-Running `forgekit init` outside a detected supported project exits with an unsupported-project error.
+This approach makes it easier to introduce additional frameworks, development tools, and configuration options without duplicating existing setup logic.
+
+---
+
+## Roadmap
+
+Potential areas for future development:
+
+- [ ] Support additional JavaScript and TypeScript frameworks.
+- [ ] Add configurable tooling presets.
+- [ ] Support custom linting and formatting preferences.
+- [ ] Add interactive setup options.
+- [ ] Expand support for additional development tools.
+
+---
+
+## Contributing
+
+Contributions, suggestions, and bug reports are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Run the available quality checks.
+5. Submit a pull request with a clear description of your changes.
+
+Please keep framework-specific functionality modular and reuse shared setup logic whenever possible.
+
+---
+
+## License
+
+ForgeKit is licensed under the [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  Built to make project setup simpler and development workflows more consistent.
+</p>

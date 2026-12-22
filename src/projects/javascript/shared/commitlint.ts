@@ -1,10 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { log } from '@clack/prompts';
 
-import type { PackageJson, PackageManager } from '../../../../types/index.js';
-import { parsePackageJson } from '../../../../utils/index.js';
+import type { PackageJson, PackageManager } from '../../../types/index.js';
+import { parsePackageJson } from '../../../utils/index.js';
 
-const commitlintConfig = {
+const commitLintConfig = {
   extends: ['@commitlint/config-conventional'],
 };
 
@@ -15,8 +15,11 @@ const runCommands: Record<PackageManager, string> = {
   bun: 'bun run',
 };
 
-export async function setupCommitlint(packageManager: PackageManager): Promise<void> {
-  log.step('Configuring Commitlint...');
+export async function setupCommitLint(
+  packageManager: PackageManager,
+  isOxlintConfigured?: boolean,
+): Promise<void> {
+  log.step('Configuring CommitLint...');
 
   const filePath = 'package.json';
 
@@ -24,15 +27,15 @@ export async function setupCommitlint(packageManager: PackageManager): Promise<v
   const packageJson: PackageJson = parsePackageJson(content);
 
   const run = runCommands[packageManager];
+  const lintFixCommand = isOxlintConfigured ? 'oxlint --fix' : 'eslint --fix';
 
   const lintStagedConfig = {
-    '*.{js,jsx,ts,tsx}': ['eslint --fix', 'prettier --write'],
+    '*.{js,jsx,ts,tsx}': [lintFixCommand, 'prettier --write'],
     '*.{mjs,cjs,json,md,yml,yaml,css,scss,html}': ['prettier --write'],
   };
 
   packageJson.scripts = {
     ...packageJson.scripts,
-    format: 'prettier . --write',
     quality: `${run} lint && ${run} format && ${run} test && ${run} knip`,
   };
 
@@ -41,9 +44,9 @@ export async function setupCommitlint(packageManager: PackageManager): Promise<v
     ...lintStagedConfig,
   };
 
-  packageJson.commitlint = commitlintConfig;
+  packageJson.commitlint = commitLintConfig;
 
   await writeFile(filePath, `${JSON.stringify(packageJson, null, 2)}\n`);
 
-  log.success('Commitlint configured successfully.');
+  log.success('CommitLint configured successfully.');
 }
