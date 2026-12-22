@@ -17,6 +17,9 @@ export type PackageJson = {
   commitlint?: CommitlintConfig;
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
+  engines?: {
+    node?: string;
+  };
 };
 
 export type JsonValue =

@@ -10,8 +10,6 @@ interface InstallResult {
   isOxlintConfigured: boolean;
 }
 
-export { OperationCancelledError } from '../../shared/install-dependencies.js';
-
 async function isOxlintConfigure(): Promise<boolean> {
   try {
     const packageJsonContent = await readFile('package.json', 'utf-8');

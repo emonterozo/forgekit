@@ -7,8 +7,6 @@ import type { PackageManager } from '../../../../types/index.js';
 
 const execFileAsync = promisify(execFile);
 
-export { OperationCancelledError } from '../../shared/install-dependencies.js';
-
 export async function installDevDependencies(): Promise<PackageManager> {
   return installSharedDevDependencies(devDependencies, async (packageManager) => {
     await execFileAsync(packageManager === 'npm' ? 'npx' : packageManager, [

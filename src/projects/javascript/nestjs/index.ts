@@ -4,6 +4,7 @@ import { setupPrettier } from '../shared/prettier.js';
 import { setupKnip } from '../shared/knip.js';
 import { setupHusky } from '../shared/husky.js';
 import { setupCommitLint } from '../shared/commitlint.js';
+import { generateNvmrc } from '../shared/generateNvmrc.js';
 
 export async function setupNestJS() {
   const { packageManager, isOxlintConfigured } = await installDevDependencies();
@@ -12,4 +13,5 @@ export async function setupNestJS() {
   await setupKnip();
   await setupHusky(packageManager);
   await setupCommitLint(packageManager, isOxlintConfigured);
+  await generateNvmrc();
 }
