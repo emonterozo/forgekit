@@ -1,7 +1,7 @@
 {
   "name": "forgekit",
   "version": "1.0.0",
-  "description": "A modular CLI for bootstrapping development projects.",
+  "description": "A CLI for bootstrapping and standardizing development projects.",
   "type": "module",
   "bin": {
     "forgekit": "./dist/index.mjs"

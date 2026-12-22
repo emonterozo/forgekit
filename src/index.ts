@@ -5,26 +5,19 @@ import pc from 'picocolors';
 
 import packageJson from '../package.json' with { type: 'json' };
 import { initCommand } from './commands/init.js';
+import { githubCommand } from './commands/github/index.js';
+import { configureCommandHelp } from './utils/configureCommandHelp.js';
 
-const program = new Command();
+const program = configureCommandHelp(new Command());
 
 program
   .name(pc.cyan(packageJson.name))
   .description(pc.gray(packageJson.description))
   .version(packageJson.version)
   .showHelpAfterError()
-  .showSuggestionAfterError()
-  .configureHelp({
-    styleTitle: (str) => pc.bold(pc.cyan(str)),
-    styleCommandText: (str) => pc.green(str),
-    styleCommandDescription: (str) => pc.gray(str),
-    styleOptionText: (str) => pc.yellow(str),
-    styleOptionDescription: (str) => pc.gray(str),
-    styleArgumentText: (str) => pc.magenta(str),
-    styleArgumentDescription: (str) => pc.gray(str),
-    styleSubcommandText: (str) => pc.green(str),
-  });
+  .showSuggestionAfterError();
 
 program.addCommand(initCommand);
+program.addCommand(githubCommand);
 
 program.parse();
