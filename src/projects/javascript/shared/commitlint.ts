@@ -18,6 +18,7 @@ const runCommands: Record<PackageManager, string> = {
 export async function setupCommitLint(
   packageManager: PackageManager,
   isOxlintConfigured?: boolean,
+  isExpoProject?: boolean,
 ): Promise<void> {
   log.step('Configuring CommitLint...');
 
@@ -27,7 +28,13 @@ export async function setupCommitLint(
   const packageJson: PackageJson = parsePackageJson(content);
 
   const run = runCommands[packageManager];
-  const lintFixCommand = isOxlintConfigured ? 'oxlint --fix' : 'eslint --fix';
+  let lintFixCommand = 'eslint --fix';
+
+  if (isExpoProject) {
+    lintFixCommand = 'expo lint --fix';
+  } else if (isOxlintConfigured) {
+    lintFixCommand = 'oxlint --fix';
+  }
 
   const lintStagedConfig = {
     '*.{js,jsx,ts,tsx}': [lintFixCommand, 'prettier --write'],
@@ -36,7 +43,13 @@ export async function setupCommitLint(
 
   packageJson.scripts = {
     ...packageJson.scripts,
-    quality: `${run} lint && ${run} format && ${run} test && ${run} knip`,
+    format: packageJson.scripts?.format ?? 'prettier --write .',
+    'format:check': 'prettier --check .',
+    test: packageJson.scripts?.test ?? 'echo "No tests configured"',
+    knip: 'knip',
+    prepare: 'husky',
+    'lint:fix': `${lintFixCommand} .`,
+    quality: `${run} lint && ${run} format:check && ${run} test && ${run} knip`,
   };
 
   packageJson['lint-staged'] = {

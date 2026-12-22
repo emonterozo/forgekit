@@ -14,15 +14,52 @@ const prettierConfig = {
 };
 
 const prettierIgnore = `
-node_modules
-.expo
-dist
-coverage
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
-bun.lock
-bun.lockb
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.expo/
+.expo-shared/
+web-build/
+
+# Coverage and testing
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+.env.*
+
+# Deployment
+.vercel/
+
+# TypeScript build artifacts
+*.tsbuildinfo
+
+# Generated files
+expo-env.d.ts
+*.generated.*
+*.min.js
+*.min.css
+
+# IDEs
+.idea/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
 `.trim();
 
 export async function setupPrettier() {

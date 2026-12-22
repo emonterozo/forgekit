@@ -48,7 +48,7 @@ export default tseslint.config(
           caughtErrorsIgnorePattern: '^_',
         },
       ],
-      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/consistent-type-imports': 'off',
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/no-unnecessary-type-assertion': 'error',
   
@@ -91,6 +91,7 @@ export default tseslint.config(
 
 const oxlintConfig = {
   $schema: './node_modules/oxlint/configuration_schema.json',
+  ignorePatterns: ['**/*.config.ts'],
   jsPlugins: ['eslint-plugin-simple-import-sort'],
   options: {
     typeAware: true,
@@ -110,7 +111,7 @@ const oxlintConfig = {
         caughtErrorsIgnorePattern: '^_',
       },
     ],
-    'typescript/consistent-type-imports': 'error',
+    'typescript/consistent-type-imports': 'off',
     'typescript/no-non-null-assertion': 'error',
     'typescript/no-unnecessary-type-assertion': 'error',
 

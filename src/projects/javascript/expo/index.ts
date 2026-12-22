@@ -11,5 +11,5 @@ export async function setupExpo() {
   await setupPrettier();
   await setupKnip();
   await setupHusky(packageManager);
-  await setupCommitLint(packageManager);
+  await setupCommitLint(packageManager, false, true);
 }
