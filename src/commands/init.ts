@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-import { intro, log, outro, autocomplete } from '@clack/prompts';
+import { intro, log, outro } from '@clack/prompts';
 import { Command } from 'commander';
 import pc from 'picocolors';
 
