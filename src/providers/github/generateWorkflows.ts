@@ -7,7 +7,7 @@ import { copyTemplateFiles } from '../../utils/index.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const templateRoot = resolve(__dirname, 'providers/github/templates');
+const templateRoot = resolve(__dirname, 'templates/github');
 
 export async function generateWorkflows(packageManager: PackageManager): Promise<void> {
   const files = [

@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "dev": "tsx src/test-setup.ts",
-    "build": "tsdown && copyfiles -u 1 \"src/providers/github/templates/**/*\" dist/",
+    "build": "tsdown && copyfiles -u 1 \"src/templates/**/*\" dist/",
     "typecheck": "tsc --noEmit",
     "prepare": "husky",
     "format": "prettier . --write",
