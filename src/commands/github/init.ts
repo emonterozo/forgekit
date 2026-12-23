@@ -20,6 +20,8 @@ export const githubInitCommand = configureCommandHelp(new Command('init'))
       const packageManager = await selectPackageManager();
       await generateWorkflows(packageManager);
 
+      log.info('Review and update ci.yml and the pull request template if necessary.');
+
       outro(pc.green('GitHub initialization completed!'));
     } catch (error) {
       log.error('GitHub initialization failed.');

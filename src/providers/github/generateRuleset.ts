@@ -8,15 +8,15 @@ const __dirname = dirname(__filename);
 
 const templateRoot = resolve(__dirname, 'providers/github/templates');
 
-export async function generateRulesets(): Promise<void> {
+export async function generateRuleset(): Promise<void> {
   const files = [
     {
       source: resolve(templateRoot, 'CODEOWNERS'),
       destination: '.github/CODEOWNERS',
     },
     {
-      source: resolve(templateRoot, 'rulesets-main-branch.json'),
-      destination: '.github/rulesets-main-branch.json',
+      source: resolve(templateRoot, 'ruleset.json'),
+      destination: '.github/ruleset.json',
     },
   ];
 

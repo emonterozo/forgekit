@@ -13,7 +13,7 @@ export async function generateWorkflows(packageManager: PackageManager): Promise
   const files = [
     {
       source: resolve(templateRoot, `workflows/code-quality/${packageManager}.yml`),
-      destination: '.github/workflows/code-quality-checks.yml',
+      destination: '.github/workflows/ci.yml',
     },
     {
       source: resolve(templateRoot, 'pull_request_template.md'),

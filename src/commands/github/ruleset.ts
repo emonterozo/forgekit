@@ -2,11 +2,11 @@ import { intro, log, outro } from '@clack/prompts';
 import { Command } from 'commander';
 import pc from 'picocolors';
 
-import { generateRulesets } from '../../providers/github/generateRulesets.js';
+import { generateRuleset } from '../../providers/github/generateRuleset.js';
 import { configureCommandHelp } from '../../utils/configureCommandHelp.js';
 import { showCommandBanner } from '../../utils/showCommandBanner.js';
 
-export const githubRulesetsCommand = configureCommandHelp(new Command('rulesets'))
+export const githubRulesetCommand = configureCommandHelp(new Command('ruleset'))
   .description('Generate GitHub CODEOWNERS and rulesets baseline files for your project.')
   .action(async () => {
     showCommandBanner();
@@ -16,7 +16,7 @@ export const githubRulesetsCommand = configureCommandHelp(new Command('rulesets'
     try {
       log.step('Generating GitHub baseline configurations...');
 
-      await generateRulesets();
+      await generateRuleset();
 
       log.info(
         'Update CODEOWNERS with a valid GitHub username and import the rulesets into your repository settings.',
