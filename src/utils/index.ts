@@ -1,6 +1,6 @@
-import { constants } from 'node:fs';
-import { access, copyFile, mkdir } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { constants, existsSync } from 'node:fs';
+import { access, copyFile, mkdir, readFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 
 import { cancel, isCancel, log, select } from '@clack/prompts';
 import pc from 'picocolors';
@@ -80,4 +80,49 @@ export async function copyTemplateFiles(files: Files[]): Promise<void> {
       throw error;
     }
   }
+}
+
+export async function isNestJSProject(): Promise<boolean> {
+  try {
+    const packageJsonContent = await readFile('package.json', 'utf-8');
+    const packageJson = JSON.parse(packageJsonContent) as PackageJson;
+
+    return '@nestjs/core' in getAllDependencies(packageJson);
+  } catch {
+    return false;
+  }
+}
+
+export async function isNextJSProject(): Promise<boolean> {
+  try {
+    const packageJsonContent = await readFile('package.json', 'utf-8');
+    const packageJson = JSON.parse(packageJsonContent) as PackageJson;
+
+    return 'next' in getAllDependencies(packageJson);
+  } catch {
+    return false;
+  }
+}
+
+export async function isExpoProject(): Promise<boolean> {
+  try {
+    const packageJsonContent = await readFile('package.json', 'utf-8');
+    const packageJson = JSON.parse(packageJsonContent) as PackageJson;
+
+    return 'expo' in getAllDependencies(packageJson);
+  } catch {
+    return false;
+  }
+}
+
+export async function isFlutterProject(): Promise<boolean> {
+  const pubspecPath = join(process.cwd(), 'pubspec.yaml');
+
+  if (!existsSync(pubspecPath)) {
+    return false;
+  }
+
+  const content = await readFile(pubspecPath, 'utf8');
+
+  return /^flutter:\s*$/m.test(content);
 }

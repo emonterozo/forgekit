@@ -1,22 +1,22 @@
 # ForgeKit
 
-**A modular development environment bootstrapper for JavaScript and TypeScript projects.**
+**A modular development environment bootstrapper for JavaScript, TypeScript, and Flutter projects.**
 
 ForgeKit automates the setup of essential development tools across supported frameworks, helping developers establish consistent code quality standards without repeating the same configuration work in every project.
 
 Instead of manually configuring linting, formatting, unused-code detection, Git hooks, and commit message validation, ForgeKit provides a streamlined initialization workflow that detects your project and prepares the necessary tooling.
 
-Currently supports **Expo, Next.js, and NestJS**, with multiple package managers.
+Currently supports **Expo, Next.js, NestJS, and Flutter**, with multiple package managers for JavaScript and TypeScript projects.
 
 ---
 
 ## Features
 
-- **Automatic Framework Detection** — Identifies supported Expo, Next.js, and NestJS projects.
-- **Multi-Package Manager Support** — Works with npm, pnpm, Yarn, and Bun.
-- **Linting and Code Quality** — Sets up ESLint and Oxlint for static analysis.
-- **Code Formatting** — Integrates Prettier to maintain consistent code style.
-- **Unused Code Detection** — Configures Knip to identify unused files, dependencies, and exports.
+- **Automatic Framework Detection** — Identifies supported Expo, Next.js, NestJS, and Flutter projects.
+- **Multi-Package Manager Support** — Works with npm, pnpm, Yarn, and Bun for JavaScript and TypeScript projects.
+- **Linting and Code Quality** — Sets up ESLint and Oxlint for JavaScript and TypeScript projects, and Flutter's built-in analyzer for Dart projects.
+- **Code Formatting** — Integrates Prettier for JavaScript and TypeScript projects, and Dart formatting for Flutter projects.
+- **Unused Code Detection** — Configures Knip to identify unused files, dependencies, and exports in supported JavaScript and TypeScript projects.
 - **Git Hooks Automation** — Configures Husky and lint-staged to run checks during Git workflows.
 - **Commit Message Validation** — Integrates Commitlint to enforce Conventional Commits.
 - **Modular Architecture** — Organizes framework-specific configurations alongside reusable shared modules.
@@ -28,6 +28,7 @@ Currently supports **Expo, Next.js, and NestJS**, with multiple package managers
 | Expo      |           58.1.4 |
 | Next.js   |           16.5.3 |
 | NestJS    |           12.7.4 |
+| Flutter   |           3.50.3 |
 
 > **Note:** These are the framework versions used as the current compatibility baseline. Other versions may work, but have not necessarily been verified.
 
@@ -35,8 +36,9 @@ Currently supports **Expo, Next.js, and NestJS**, with multiple package managers
 
 Before using ForgeKit, ensure your environment has:
 
-- Node.js 20 or newer
-- npm, pnpm, Yarn, or Bun
+- Node.js 20 or newer (for JavaScript and TypeScript projects)
+- npm, pnpm, Yarn, or Bun (for JavaScript and TypeScript projects)
+- Flutter SDK (for Flutter projects)
 - An existing supported project
 - Git initialized in your project (required for Git hook integration)
 
@@ -81,7 +83,11 @@ forgekit --help
 
 ## Usage
 
-Navigate to the root directory of an existing supported project and run:
+Navigate to the root directory of an existing supported project and run the appropriate ForgeKit command.
+
+### Project Initialization
+
+Initialize development tooling for your project:
 
 ```bash
 forgekit init
@@ -90,26 +96,53 @@ forgekit init
 ForgeKit will guide you through the initialization process:
 
 1. Detects the project's framework.
-2. Prompts you to select a supported package manager.
+2. Prompts you to select a supported package manager when applicable.
 3. Installs the required development dependencies.
 4. Generates the appropriate configuration files.
 5. Sets up the development tooling and Git hooks.
 
-Once initialization is complete, your project will have the configured development tools ready to use.
+### GitHub Automation
 
-### Running from Source
+ForgeKit also provides commands to automate common GitHub repository configurations.
 
-If you're contributing to ForgeKit or testing changes locally, you can execute the CLI directly from the source:
+#### Initialize GitHub Configuration
 
 ```bash
-npm run dev -- init
+forgekit github init
 ```
+
+Generates essential GitHub repository configuration files:
+
+- **Code Quality Workflow** — GitHub Actions workflow for automated code quality checks.
+- **Pull Request Template** — Standardizes pull request descriptions and submissions.
+
+#### Generate GitHub Ruleset and CODEOWNERS
+
+```bash
+forgekit github ruleset
+```
+
+Generates GitHub repository governance configurations:
+
+- **Repository Ruleset** — Generates a ruleset configuration that can be imported into GitHub repository settings.
+- **CODEOWNERS** — Generates a CODEOWNERS file to define code ownership and automatically request reviews from designated owners.
+
+#### Initialize Renovate
+
+```bash
+forgekit github renovate
+```
+
+Generates Renovate configuration for automated dependency management:
+
+- **Dependency Updates** — Automatically checks project dependencies for available updates.
+- **Automated Dependency Monitoring** — Helps keep project dependencies up to date through Renovate.
 
 ---
 
 ## Development Tooling
 
-ForgeKit currently provides the following tooling for supported JavaScript and TypeScript projects:
+ForgeKit currently provides the following tooling for supported JavaScript, TypeScript, and Flutter projects:
 
 | Tool                                                                                           | Purpose                                           |
 | ---------------------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -121,16 +154,18 @@ ForgeKit currently provides the following tooling for supported JavaScript and T
 | [lint-staged](https://github.com/lint-staged/lint-staged)                                      | Run checks against staged files                   |
 | [Commitlint](https://commitlint.js.org/)                                                       | Commit message validation                         |
 | [eslint-plugin-simple-import-sort](https://github.com/lydell/eslint-plugin-simple-import-sort) | Consistent import sorting                         |
+| [Dart Analyzer](https://dart.dev/tools/dart-analyze)                                           | Static analysis for Dart code                     |
+| [Dart Formatter](https://dart.dev/tools/dart-format)                                           | Dart code formatting                              |
 
 ### Git Hooks
 
 ForgeKit configures Git hooks to automate quality checks throughout the development workflow.
 
-| Hook         | Responsibility                                                                |
-| ------------ | ----------------------------------------------------------------------------- |
-| `pre-commit` | Runs formatting and linting checks on staged JavaScript and TypeScript files. |
-| `commit-msg` | Validates commit messages against the Conventional Commits specification.     |
-| `pre-push`   | Runs the project's quality checks before pushing changes.                     |
+| Hook         | Responsibility                                                            |
+| ------------ | ------------------------------------------------------------------------- |
+| `pre-commit` | Runs formatting and linting checks on staged files.                       |
+| `commit-msg` | Validates commit messages against the Conventional Commits specification. |
+| `pre-push`   | Runs the project's quality checks before pushing changes.                 |
 
 ### Conventional Commits
 
@@ -196,24 +231,27 @@ src/
 ├── commands/
 │   └── init.ts
 ├── projects/
-│   └── javascript/
-│       ├── expo/
-│       ├── nextjs/
-│       ├── nestjs/
-│       └── shared/
+│   ├── javascript/
+│   │   ├── expo/
+│   │   ├── nextjs/
+│   │   ├── nestjs/
+│   │   └── shared/
+│   └── dart/
+│       ├── flutter/
 ├── types/
 │   └── index.ts
 └── utils/
     └── index.ts
 ```
 
-| Directory                     | Responsibility                                   |
-| ----------------------------- | ------------------------------------------------ |
-| `commands/`                   | CLI command definitions and execution workflows. |
-| `projects/javascript/`        | Framework-specific initialization workflows.     |
-| `projects/javascript/shared/` | Reusable configurations and setup logic.         |
-| `types/`                      | Shared TypeScript type definitions.              |
-| `utils/`                      | Common helper functions and utilities.           |
+| Directory                     | Responsibility                                                         |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| `commands/`                   | CLI command definitions and execution workflows.                       |
+| `projects/javascript/`        | JavaScript and TypeScript framework-specific initialization workflows. |
+| `projects/javascript/shared/` | Reusable JavaScript and TypeScript configurations and setup logic.     |
+| `projects/dart/flutter/`      | Flutter-specific initialization workflows and configurations.          |
+| `types/`                      | Shared TypeScript type definitions.                                    |
+| `utils/`                      | Common helper functions and utilities.                                 |
 
 ---
 
@@ -231,7 +269,7 @@ This approach makes it easier to introduce additional frameworks, development to
 
 Potential areas for future development:
 
-- [ ] Support additional JavaScript and TypeScript frameworks.
+- [ ] Support additional JavaScript, TypeScript, and Flutter frameworks.
 - [ ] Add configurable tooling presets.
 - [ ] Support custom linting and formatting preferences.
 - [ ] Add interactive setup options.

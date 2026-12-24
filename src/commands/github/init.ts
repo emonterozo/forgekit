@@ -4,7 +4,7 @@ import pc from 'picocolors';
 
 import { generateWorkflows } from '../../providers/github/generateWorkflows.js';
 import { configureCommandHelp } from '../../utils/configureCommandHelp.js';
-import { selectPackageManager } from '../../utils/index.js';
+import { isFlutterProject, selectPackageManager } from '../../utils/index.js';
 import { showCommandBanner } from '../../utils/showCommandBanner.js';
 
 export const githubInitCommand = configureCommandHelp(new Command('init'))
@@ -17,8 +17,12 @@ export const githubInitCommand = configureCommandHelp(new Command('init'))
     try {
       log.step('Setting up GitHub configuration...');
 
-      const packageManager = await selectPackageManager();
-      await generateWorkflows(packageManager);
+      if (await isFlutterProject()) {
+        await generateWorkflows('flutter');
+      } else {
+        const packageManager = await selectPackageManager();
+        await generateWorkflows(packageManager);
+      }
 
       log.info('Review and update ci.yml and the pull request template if necessary.');
 

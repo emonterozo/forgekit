@@ -3,7 +3,7 @@ import { generateNvmrc } from '../shared/generateNvmrc.js';
 import { setupHusky } from '../shared/husky.js';
 import { setupKnip } from '../shared/knip.js';
 import { setupPrettier } from '../shared/prettier.js';
-import { installDevDependencies } from './setup/install-dependencies.js';
+import { installDevDependencies } from './setup/installDependencies.js';
 import { setupNextJsLint } from './setup/lint.js';
 
 export async function setupNextJS() {

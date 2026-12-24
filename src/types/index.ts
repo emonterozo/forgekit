@@ -1,6 +1,6 @@
 export type LintStagedConfig = Record<string, string | string[]>;
 
-export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
+export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun' | 'flutter';
 
 export type CommitlintConfig = {
   extends?: string[];

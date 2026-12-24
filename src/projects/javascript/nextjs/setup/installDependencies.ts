@@ -1,5 +1,5 @@
 import type { PackageManager } from '../../../../types/index.js';
-import { installDevDependencies as installSharedDevDependencies } from '../../shared/install-dependencies.js';
+import { installDevDependencies as installSharedDevDependencies } from '../../shared/installDependencies.js';
 import { devDependencies } from '../dependencies.js';
 
 export async function installDevDependencies(): Promise<PackageManager> {
