@@ -13,13 +13,14 @@
   "scripts": {
     "dev": "tsx src/test-setup.ts",
     "build": "tsdown && copyfiles -u 1 \"src/templates/**/*\" dist/",
+    "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "prepare": "husky",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "lint": "eslint .",
     "lint:fix": "eslint --fix",
-    "quality": "npm run lint && npm run format:check"
+    "quality": "npm run lint && npm run format:check && npm run test"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",

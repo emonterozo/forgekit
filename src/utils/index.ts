@@ -124,5 +124,5 @@ export async function isFlutterProject(): Promise<boolean> {
 
   const content = await readFile(pubspecPath, 'utf8');
 
-  return /^flutter:\s*$/m.test(content);
+  return /^\s*flutter:\s*$/m.test(content);
 }

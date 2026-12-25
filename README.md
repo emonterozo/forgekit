@@ -214,6 +214,7 @@ npm run dev -- --help
 | -------------------------- | ------------------------------------------------- |
 | `npm run dev -- <command>` | Executes the CLI directly from source.            |
 | `npm run build`            | Compiles the CLI into the `dist/` directory.      |
+| `npm run test`             | Runs the root unit test suite.                    |
 | `npm run typecheck`        | Runs the TypeScript type checker.                 |
 | `npm run lint`             | Checks source files using ESLint.                 |
 | `npm run format`           | Formats the project using Prettier.               |

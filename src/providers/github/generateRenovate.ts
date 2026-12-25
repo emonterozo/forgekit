@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -6,7 +7,12 @@ import { copyTemplateFiles } from '../../utils/index.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const templateRoot = resolve(__dirname, 'templates');
+const templateRootCandidates = [
+  resolve(__dirname, '../../templates'),
+  resolve(__dirname, 'templates'),
+];
+const templateRoot =
+  templateRootCandidates.find((candidate) => existsSync(candidate)) ?? templateRootCandidates[0];
 
 export async function generateRenovate(): Promise<void> {
   const files = [
